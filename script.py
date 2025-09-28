@@ -5,6 +5,10 @@ import asyncio
 from datetime import datetime
 import os
 import logging
+from dotenv import load_dotenv
+
+# load environment variables
+load_dotenv()
 
 # basic logging setup
 logging.basicConfig(level=logging.INFO)
@@ -12,11 +16,11 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
-# TODO: move to env file later
-API_KEY = "YOUR_OPENWEATHER_API_KEY"
+# get API key from environment
+API_KEY = os.getenv("WEATHER_API_KEY", "YOUR_OPENWEATHER_API_KEY")
 BASE_URL = "http://api.openweathermap.org/data/2.5/weather"
 
-# quick cache - replace with redis if ths gets bigger
+# quick cache - replace with redis if this gets bigger
 cache = {}
 
 @app.get("/")

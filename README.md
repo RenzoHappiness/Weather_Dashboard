@@ -13,22 +13,27 @@ Simple weather dashboard built with FastAPI. Shows current weather data for any 
 
 1. Install dependencies:
 ```bash
-pip install fastapi uvicorn httpx
+pip install fastapi uvicorn httpx python-dotenv
 ```
 
 2. Get an API key from [OpenWeatherMap](https://openweathermap.org/api) (free)
 
-3. Add your API key to the script:
-```python
-API_KEY = "your_api_key_here"
+3. Create a `.env` file (copy from `.env.example`):
+```bash
+cp .env.example .env
 ```
 
-4. Run it:
+4. Add your API key to `.env`:
+```
+WEATHER_API_KEY=your_actual_api_key_here
+```
+
+5. Run it:
 ```bash
 python script.py
 ```
 
-5. Open http://localhost:8080
+6. Open http://localhost:8080
 
 ## API Usage
 
@@ -70,10 +75,21 @@ Wanted to learn FastAPI and needed a simple project to practice async programmin
 
 ## Todo
 
-- [ ] Move API key to environment variable
+- [x] ~~Move API key to environment variable~~ - Now using .env file with python-dotenv
 - [x] ~~Error handling could be better~~ - Added proper timeouts, validation, and logging
-- [ ] Maybe use Redis for caching instead of in-memory
 - [ ] Add some tests
+- [ ] Maybe use Redis for caching instead of in-memory
+- [ ] Store favorite cities (probably need a simple database)
+- [ ] Docker container for easier deployment
+- [ ] Rate limiting so people can't spam the API
+
+## Frontend Todo (nice to have)
+
+- [ ] Make it actually responsive on mobile - CSS is pretty basic right now
+- [ ] Dark mode toggle - everyone expects that these days
+- [ ] Weather icons instead of just text descriptions
+- [ ] Loading spinner when fetching weather data
+- [ ] Auto-complete for city names
 
 ## Tech Stack
 
